@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.build/
+.venv/
+.env
+.env*
+outputs/
+wandb/
+logs/
+.data/
+/data/
+/.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

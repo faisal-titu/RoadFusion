@@ -1,0 +1,45 @@
+# Minimal config for a 1-epoch smoke test on a synthetic dataset
+experiment: dummy
+seed: 42
+output_dir: outputs/dummy
+
+# data
+train:
+  dataset: dummy
+  images_per_epoch: 64
+  batch_size: 8
+  num_workers: 2
+val:
+  dataset: dummy
+  images: 32
+  batch_size: 8
+  num_workers: 2
+
+# model
+model:
+  backbone: resnet18
+  fpn_channels: 128
+  heads:
+    detection: { num_classes: 5 }
+    drivable: { num_classes: 2 }
+    pothole: { num_classes: 2 }
+    lane: { num_classes: 2 }
+
+# loss/weights
+loss:
+  use_uncertainty: true
+  init_log_vars: { detection: 0.0, drivable: 0.0, pothole: 0.0, lane: 0.0 }
+
+# optimization
+optim:
+  name: adamw
+  lr: 1e-3
+  weight_decay: 1e-4
+  epochs: 1
+  amp: true
+  grad_clip: 1.0
+
+# logging
+log_interval: 10
+val_interval: 1
+save_interval: 1
